@@ -1,0 +1,33 @@
+// Version: 1.0.0
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type List__415060402<T> = List__790383201<T>;
+type List__790383201<T> =
+  {
+    var blockIndex : Nat__490723111;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__490723111
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type RaceResult__1005628482 =
+  {
+    finishTime : Float;
+    marbleName : Text;
+    position : Nat;
+    raceId : Nat;
+    submittedAt : Timestamp__301639476
+  };
+type Timestamp__301639476 = Int;
+actor {
+  stable raceResults :
+    {
+      var root : Node__46230540<Nat, List__415060402<RaceResult__1005628482>>;
+      var size : Nat__490723111
+    }
+};

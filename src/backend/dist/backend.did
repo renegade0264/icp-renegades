@@ -1,0 +1,15 @@
+type Timestamp = int;
+type RaceResult = 
+ record {
+   finishTime: float64;
+   marbleName: text;
+   position: nat;
+   raceId: nat;
+   submittedAt: Timestamp;
+ };
+service : {
+  getRaceResults: (raceId: nat) -> (vec RaceResult) query;
+  getTopTimes: () -> (vec RaceResult) query;
+  submitRaceResult: (raceId: nat, marbleName: text, finishTime: float64,
+   position: nat) -> ();
+}

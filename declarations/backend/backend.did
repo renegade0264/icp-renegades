@@ -1,0 +1,157 @@
+type http_request_result = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type http_header = 
+ record {
+   name: text;
+   value: text;
+ };
+type WeatherCondition = 
+ variant {
+   clear;
+   fog;
+   rain;
+   wind;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserProfile = record {name: text;};
+type TransformationOutput = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type TransformationInput = 
+ record {
+   context: blob;
+   response: http_request_result;
+ };
+type TokenAmount = nat;
+type Tip = 
+ record {
+   amount: TokenAmount;
+   from: principal;
+   raceId: RaceId;
+   timestamp: Timestamp;
+   to: principal;
+ };
+type Timestamp = int;
+type StripeSessionStatus = 
+ variant {
+   completed: record {
+                response: text;
+                userPrincipal: opt text;
+              };
+   failed: record {error: text;};
+ };
+type StripeConfiguration = 
+ record {
+   allowedCountries: vec text;
+   secretKey: text;
+ };
+type ShoppingItem = 
+ record {
+   currency: text;
+   priceInCents: nat;
+   productDescription: text;
+   productName: text;
+   quantity: nat;
+ };
+type RaceStatus = 
+ variant {
+   completed;
+   inProgress;
+   pending;
+ };
+type RaceId = text;
+type Race = 
+ record {
+   creator: principal;
+   endTime: opt Timestamp;
+   id: RaceId;
+   players: vec Player;
+   prizePool: TokenAmount;
+   startTime: opt Timestamp;
+   status: RaceStatus;
+   trackId: text;
+   weather: WeatherCondition;
+   winner: opt principal;
+ };
+type PlayerPosition = nat;
+type Player = 
+ record {
+   hasNitro: bool;
+   nftId: NftId;
+   position: PlayerPosition;
+   "principal": principal;
+   wager: TokenAmount;
+ };
+type NftRental = 
+ record {
+   isAvailable: bool;
+   nftId: NftId;
+   owner: principal;
+   rentalEnd: opt Timestamp;
+   rentalPrice: TokenAmount;
+   rentalStart: opt Timestamp;
+   renter: opt principal;
+ };
+type NftId = text;
+type FileReference = 
+ record {
+   hash: text;
+   path: text;
+ };
+type ChatMessage = 
+ record {
+   message: text;
+   raceId: opt RaceId;
+   sender: principal;
+   timestamp: Timestamp;
+ };
+service : {
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  completeRace: (raceId: RaceId, winner: principal) -> ();
+  createCheckoutSession: (items: vec ShoppingItem, successUrl: text,
+   cancelUrl: text) -> (text);
+  createNftRental: (nftId: NftId, rentalPrice: TokenAmount) -> ();
+  createRace: (raceId: RaceId, trackId: text, weather: WeatherCondition,
+   wagerAmount: TokenAmount, nftId: NftId) -> ();
+  depositTokens: (amount: TokenAmount) -> ();
+  dropFileReference: (path: text) -> ();
+  enterPracticeRace: () -> ();
+  getActivePlayerCount: () -> (nat) query;
+  getAllRaces: () -> (vec Race) query;
+  getBalance: () -> (TokenAmount) query;
+  getCallerUserProfile: () -> (opt UserProfile) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getChatMessages: (raceId: opt RaceId) -> (vec ChatMessage) query;
+  getFileReference: (path: text) -> (FileReference) query;
+  getRace: (raceId: RaceId) -> (opt Race) query;
+  getStripeSessionStatus: (sessionId: text) -> (StripeSessionStatus);
+  getTips: (raceId: RaceId) -> (vec Tip) query;
+  getUserProfile: (user: principal) -> (opt UserProfile) query;
+  initializeAccessControl: () -> ();
+  isCallerAdmin: () -> (bool) query;
+  isStripeConfigured: () -> (bool) query;
+  joinRace: (raceId: RaceId, nftId: NftId, wagerAmount: TokenAmount) -> ();
+  listAvailableNftRentals: () -> (vec NftRental);
+  listFileReferences: () -> (vec FileReference) query;
+  registerFileReference: (path: text, hash: text) -> ();
+  rentNft: (nftId: NftId) -> ();
+  saveCallerUserProfile: (profile: UserProfile) -> ();
+  sendChatMessage: (message: text, raceId: opt RaceId) -> ();
+  setStripeConfiguration: (config: StripeConfiguration) -> ();
+  startRace: (raceId: RaceId) -> ();
+  tipRacer: (to: principal, amount: TokenAmount, raceId: RaceId) -> ();
+  transform: (input: TransformationInput) -> (TransformationOutput) query;
+  withdrawTokens: (amount: TokenAmount) -> ();
+}

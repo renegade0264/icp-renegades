@@ -1,0 +1,24 @@
+{
+  "overview": "A full 3D downhill marble racing game inspired by Marble Run 3D. Steer a glass marble down a winding track filled with bumpers, ramps, and curves. Race against colorful AI opponents and knock them off course. Pure arcade fun — no sign-in required.",
+  "features": [
+    "3D downhill marble racing with physics-based collisions",
+    "Mouse and WASD keyboard steering controls",
+    "Glass/clearcoat player marble with bloom glow effect",
+    "4 colorful AI marble opponents with autonomous racing",
+    "Track obstacles: bumpers, ramps, and banked curves",
+    "Race timer, position tracker, and finish line",
+    "Results screen with finishing order and restart button",
+    "Mobile touch steering support",
+    "Cinematic camera that follows your marble"
+  ],
+  "category": "interactive",
+  "tags": [
+    "game",
+    "racing",
+    "3d",
+    "marble",
+    "physics",
+    "three-js"
+  ],
+  "last_updated": "2026-04-15T04:41:02.692Z"
+}
